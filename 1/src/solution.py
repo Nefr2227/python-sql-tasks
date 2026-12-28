@@ -11,5 +11,20 @@ conn = psycopg.connect(
 
 
 # BEGIN (write your solution here)
+def add_movies(conn):
+    with conn.cursor() as cur:
+        cur.execute(
+            "INSERT INTO movies (title, release_year, duration) VALUES (%s, %s, %s)",
+            ("Godfather", 1972, 175),
+        )
+        cur.execute(
+            "INSERT INTO movies (title, release_year, duration) VALUES (%s, %s, %s)",
+            ("The Green Mile", 1999, 189),
+        )
 
+
+def get_all_movies(conn):
+    with conn.cursor() as cur:
+        cur.execute("SELECT * FROM movies ORDER BY id")
+        return cur.fetchall()
 # END
